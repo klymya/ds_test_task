@@ -227,3 +227,8 @@ DS Engineer_Test Task/
 
 # macOS
 .DS_Store
+
+# Claude
+.claude
+task2_tabular_regression/data/*
+!task2_tabular_regression/data/.gitkeep
