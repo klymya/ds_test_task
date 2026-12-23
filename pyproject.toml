@@ -3,21 +3,34 @@ name = "ds-test-task"
 version = "0.1.0"
 description = "DS Engineer test task: islands counting, tabular regression, MNIST digit classifier"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 # Runtime dependencies are added per task with `uv add <package>`.
-dependencies = []
+dependencies = [
+    "joblib==1.6.0",
+    "numpy==2.5.5",
+    "scikit-learn==1.10.0",
+    "torch==2.16.0",
+]
 
 [dependency-groups]
 dev = [
-    "mypy",
-    "pre-commit",
-    "pytest",
-    "ruff",
+    "mypy==2.5.0",
+    "pre-commit==4.7.0",
+    "pytest==9.2.0",
+    "ruff==0.17.8",
 ]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform != 'darwin'" }]
 
 [tool.ruff]
 line-length = 88
-target-version = "py311"
+target-version = "py312"
 extend-exclude = ["DS Engineer_Test Task"]
 
 [tool.ruff.lint]
@@ -31,7 +44,7 @@ convention = "google"
 "**/tests/*" = ["D"]
 
 [tool.mypy]
-python_version = "3.11"
+python_version = "3.12"
 strict = true
 ignore_missing_imports = true
 exclude = ["DS Engineer_Test Task"]
@@ -40,3 +53,5 @@ exclude = ["DS Engineer_Test Task"]
 testpaths = ["."]
 pythonpath = ["."]
 norecursedirs = ["DS Engineer_Test Task", ".venv"]
+# rf.joblib is a scikit-learn pickle: fail loudly if the installed version differs
+filterwarnings = ["error::sklearn.exceptions.InconsistentVersionWarning"]
