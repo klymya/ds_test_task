@@ -1,0 +1,42 @@
+[project]
+name = "ds-test-task"
+version = "0.1.0"
+description = "DS Engineer test task: islands counting, tabular regression, MNIST digit classifier"
+readme = "README.md"
+requires-python = ">=3.11"
+# Runtime dependencies are added per task with `uv add <package>`.
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "mypy",
+    "pre-commit",
+    "pytest",
+    "ruff",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+extend-exclude = ["DS Engineer_Test Task"]
+
+[tool.ruff.lint]
+# E/F: pycodestyle + pyflakes, I: isort, B: bugbear, UP: pyupgrade, D: docstrings
+select = ["E", "F", "I", "B", "UP", "D"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/*" = ["D"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true
+exclude = ["DS Engineer_Test Task"]
+
+[tool.pytest.ini_options]
+testpaths = ["."]
+pythonpath = ["."]
+norecursedirs = ["DS Engineer_Test Task", ".venv"]

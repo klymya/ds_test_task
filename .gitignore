@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Original task materials (instructions and datasets)
+DS Engineer_Test Task/
+
+# macOS
+.DS_Store
